@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import contextlib
 import csv
+import datetime as dt
 import io
 import os
 import pathlib
+import sys
 import tempfile
 import unittest
 
@@ -162,10 +164,17 @@ class ExampleTests(unittest.TestCase):
             self.assertIn(rule_phrase, out)
 
     def test_example_covers_every_rule(self):
-        from ub04check.check import RULE_LABEL, build_report, read_rows
+        from ub04check.check import RULE_LABEL, build_report
 
         root = pathlib.Path(__file__).resolve().parent.parent
-        report = build_report(read_rows(str(root / "examples" / "claims.csv")))
+        sys.path.insert(0, str(root / "examples"))
+        try:
+            import make_example
+        finally:
+            sys.path.pop(0)
+        columns = [name.lower() for name in make_example.COLUMNS]
+        rows = [dict(zip(columns, values)) for values in make_example.ROWS]
+        report = build_report(rows, as_of=dt.date(2026, 12, 29))
         fired = {rule for rule, _, _ in report.by_rule()}
         self.assertEqual(fired, set(RULE_LABEL))
 
