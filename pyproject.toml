@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ub04check"
+version = "1.0.0"
+description = "Facility claim field checks before the UB-04 goes out: bill type, revenue codes, statement dates, status codes and line totals. Codifyre AI."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Yogesh Ramasubbu"}]
+keywords = ["revenue-cycle-management", "ub04", "837I", "facility-claims", "healthcare"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Office/Business",
+]
+dependencies = []
+
+[project.scripts]
+ub04check = "ub04check.cli:main"
+
+[tool.setuptools]
+packages = ["ub04check"]
